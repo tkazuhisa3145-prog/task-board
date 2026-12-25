@@ -21,6 +21,13 @@
 - 画面と状態管理は `src/App.jsx`、見た目は `src/index.css` にまとまっている。
 - タスクは `{ id, title, done }` の配列で、ブラウザの localStorage(キー: `task-board.tasks`)に保存する。形式を変えるときは、保存済みデータの読み込みに注意する。
 
+## 公開(GitHub Pages)
+
+- 公開URL: https://tkazuhisa3145-prog.github.io/task-board/
+- `main` にプッシュすると、`.github/workflows/deploy.yml` がビルドして自動で公開する。**プッシュした内容はそのまま一般公開される。**
+- 事前に GitHub の Settings → Pages で、Source を「GitHub Actions」にしておく必要がある。
+- サブパスで配信されるため、`vite.config.js` の `base: './'` を外さない。
+
 ## Git運用ルール
 
 **コードを変更するたびに、コミットして GitHub にプッシュする。** 都度の確認は不要。
