@@ -6,7 +6,15 @@
 
 - 名前: task-board
 - 内容: タスクの追加・完了切り替え・削除ができるタスクボード
-- 技術構成: React + Vite(JavaScript)。サーバーはなし
+
+## 技術スタック
+
+- 言語: JavaScript(JSX)。TypeScript は使っていない
+- UI: React 19(関数コンポーネントとフック)
+- ビルド: Vite 8 + `@vitejs/plugin-react`
+- スタイル: 素の CSS。色は `src/index.css` の `:root` で CSS 変数として定義する
+- データ保存: ブラウザの localStorage。サーバーやデータベースはない
+- 公開: GitHub Actions(Node.js 24)→ GitHub Pages
 
 ## コマンド
 
@@ -21,9 +29,23 @@
 - 画面と状態管理は `src/App.jsx`、見た目は `src/index.css` にまとまっている。
 - タスクは `{ id, title, done }` の配列で、ブラウザの localStorage(キー: `task-board.tasks`)に保存する。形式を変えるときは、保存済みデータの読み込みに注意する。
 
-## 公開(GitHub Pages)
+## コンポーネントの命名規約
 
-- 公開URL: https://tkazuhisa3145-prog.github.io/task-board/
+現在のコンポーネントは `App` だけ。分割するときも以下に従う。
+
+- コンポーネント: PascalCase の名詞(例: `App`、`TaskItem`)。1ファイルに1つ、`export default function` で定義する。
+- ファイル名: コンポーネントは同じ名前の `.jsx`(例: `TaskItem.jsx`)。それ以外は小文字で始める(例: `main.jsx`)。
+- 置き場所: `App.jsx` は `src/` 直下、分割したコンポーネントは `src/components/`。
+- 関数・変数: camelCase。処理は「動詞 + 対象」で名付ける(例: `addTask`、`toggleTask`、`deleteTask`)。
+- state: `[tasks, setTasks]` のように、更新関数は `set` + state名にする。
+- props: camelCase。イベントを受け取るものは `on` + 動作にする(例: `onToggle`、`onDelete`)。
+- 定数: モジュール直下の固定値は UPPER_SNAKE_CASE(例: `STORAGE_KEY`)。
+- CSSクラス: kebab-case(例: `task-list`、`add-form`)。状態は別クラスを足して表す(例: `task done`)。
+
+## デプロイ先
+
+https://tkazuhisa3145-prog.github.io/task-board/
+
 - `main` にプッシュすると、`.github/workflows/deploy.yml` がビルドして自動で公開する。**プッシュした内容はそのまま一般公開される。**
 - 事前に GitHub の Settings → Pages で、Source を「GitHub Actions」にしておく必要がある。
 - サブパスで配信されるため、`vite.config.js` の `base: './'` を外さない。
